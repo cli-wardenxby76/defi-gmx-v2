@@ -24,6 +24,7 @@ contract Swap {
     // Receive execution fee refund from GMX
     receive() external payable {}
 
+    // Create order to swap WETH to DAI
     function createOrder(uint256 wethAmount)
         external
         payable
