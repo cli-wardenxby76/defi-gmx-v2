@@ -40,7 +40,7 @@ contract ShortTest is Test {
         helper = new TestHelper();
         oracle = new Oracle();
         short = new Short(address(oracle));
-        deal(USDC, address(this), 1000 * 1e18);
+        deal(USDC, address(this), 1000 * 1e6);
     }
 
     function testShort() public {
@@ -61,6 +61,7 @@ contract ShortTest is Test {
             uint256(Order.OrderType.MarketIncrease),
             "order type"
         );
+        assertEq(shortOrder.flags.isLong, false, "not long");
 
         // Execute short order
         skip(1);
@@ -174,7 +175,7 @@ contract ShortTest is Test {
         // Execute close order
         skip(1);
 
-        // NOTE: acceptablePrice in Short must be > price + delta price
+        // NOTE: acceptablePrice in Short must be > oracle price + delta price
         oracles[0].deltaPrice = 0;
         oracles[1].deltaPrice = -5;
 
@@ -201,8 +202,8 @@ contract ShortTest is Test {
         b1[0] = keeper.balance;
         b1[1] = address(short).balance;
 
-        uint256 wethBal = weth.balanceOf(address(this));
-        uint256 usdcBal = usdc.balanceOf(address(this));
+        uint256 wethBal = weth.balanceOf(address(short));
+        uint256 usdcBal = usdc.balanceOf(address(short));
 
         console.log("WETH %e", wethBal);
         console.log("USDC %e", usdcBal);

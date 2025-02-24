@@ -148,7 +148,6 @@ contract Short {
                 // TODO: wat dis?
                 decreasePositionSwapType: Order.DecreasePositionSwapType.NoSwap,
                 isLong: false,
-                // TODO: why true?
                 shouldUnwrapNativeToken: false,
                 autoCancel: false,
                 referralCode: bytes32(uint256(0))
