@@ -79,7 +79,7 @@ contract SwapTest is Test {
     }
 
     function testSwap() public {
-        uint256 executionFee = 1e18;
+        uint256 executionFee = 0.1 * 1e18;
         uint256 wethAmount = 1e18;
         weth.approve(address(swap), wethAmount);
 
