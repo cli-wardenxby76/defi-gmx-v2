@@ -18,10 +18,10 @@ contract Swap {
     IDataStore constant dataStore = IDataStore(DATA_STORE);
     IReader constant reader = IReader(READER);
 
-    // Receive execution fee refund from GMX
+    // Task 1 - Receive execution fee refund from GMX
     receive() external payable {}
 
-    // Create order to swap WETH to DAI
+    // Task 2 - Create order to swap WETH to DAI
     function createOrder(uint256 wethAmount)
         external
         payable
@@ -31,13 +31,13 @@ contract Swap {
 
         weth.transferFrom(msg.sender, address(this), wethAmount);
 
-        // Send gas fee
+        // Send gas fee to order vault
         exchangeRouter.sendWnt{value: executionFee}({
             receiver: ORDER_VAULT,
             amount: executionFee
         });
 
-        // Send token
+        // Send WETH to order vault
         weth.approve(ROUTER, wethAmount);
         exchangeRouter.sendTokens({
             token: WETH,
@@ -45,7 +45,7 @@ contract Swap {
             amount: wethAmount
         });
 
-        // Create order
+        // Create order to swap WETH to DAI
         address[] memory swapPath = new address[](2);
         swapPath[0] = GM_TOKEN_ETH_WETH_USDC;
         swapPath[1] = GM_TOKEN_SWAP_ONLY_USDC_DAI;
@@ -81,6 +81,7 @@ contract Swap {
         );
     }
 
+    // Task 3 - Get order
     function getOrder(bytes32 key) external view returns (Order.Props memory) {
         return reader.getOrder(address(dataStore), key);
     }
