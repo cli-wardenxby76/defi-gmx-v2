@@ -286,7 +286,7 @@ forge build
       - `LimitDecrease`
     - 30 - [tx - Short ETH 0.01 ~ TP $2200 SL $2260 part 2](https://arbiscan.io/tx/0x9a32d9750bc14d77756ab9ebae1141c2b4845f44cdf2091fc74b7df174b32887)
     - [tx - Take profit short ETH 0.01 ~ TP $2200 SL $2260](https://arbiscan.io/tx/0x612165df3da2fd87dc0b6c86e76b7d69a5900208da025a80ad275c1319a012c2)
-  - 31 - TODO: multicall
+  - 31 - multicall
   - 32 - [Claim funding fees](./notes/position/claim_funding_fees.md)
     - [tx - Claim funding fees](https://arbiscan.io/tx/0x4415830b1a12882409df17e80be26da8c20e4cc929f1764046ca3aae3ca8339e)
 - [ ] Foundry exercises
@@ -306,8 +306,8 @@ forge build
 - [ ] 2 [Contract calls](./notes/liquidation/liquidation.md)
 - [ ] 3 [Math - liquidation price](./notes/liquidation/liq_price_approx.png)
   - UI demo
-- [x] Foundry exercises? -> Not public function -> no exercise
 - [ ] TODO: ADL
+- [x] Foundry exercises? -> Not public function -> no exercise
 
 ### Liquidity
 
@@ -329,9 +329,7 @@ forge build
   - 7 [Mint](./notes/glv_liquidity/glv_deposit.md)
     - [tx - Buy GLV part 1](https://arbiscan.io/tx/0x8d7d6e6b99fbeb095aeee4e495c528e4187bbabd0a3f728ef874f6b31bf73405)
     - [tx - Buy GLV part 2](https://arbiscan.io/tx/0x3cfcd9e1bdcc57a727dd66d6ed38afe78bbf3430015072078876240d183129f3)
-  - 8 [Burn](./notes/glv_liquidity/glv_withdraw.md)
-    - [tx - Sell GLV part 1](https://arbiscan.io/tx/0xb60ed4fa2252dae32f8252f5702c3caf0cd2f074a9e9b41eaaaae2cea3f760c6)
-    - [tx - Sell GLV part 2](https://arbiscan.io/tx/0x5120cf011c75d9b67bdffa99c4e3c6fffb5e8bb428f0080fc7ccded361bf98e6)
+  - 8 [Burn](./notes/glv_liquidity/glv_withdraw.md) - [tx - Sell GLV part 1](https://arbiscan.io/tx/0xb60ed4fa2252dae32f8252f5702c3caf0cd2f074a9e9b41eaaaae2cea3f760c6) - [tx - Sell GLV part 2](https://arbiscan.io/tx/0x5120cf011c75d9b67bdffa99c4e3c6fffb5e8bb428f0080fc7ccded361bf98e6)
 - [ ] Foundry exercises
   - GM - Buy, sell, shift
   - GLV - Buy, sell
