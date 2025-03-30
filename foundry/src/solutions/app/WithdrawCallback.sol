@@ -5,11 +5,11 @@ import {console} from "forge-std/Test.sol";
 import {IWeth} from "../../interfaces/IWeth.sol";
 import {Order} from "../../types/Order.sol";
 import {EventUtils} from "../../types/EventUtils.sol";
-import "../../Constants.sol";
 import {Math} from "../../lib/Math.sol";
-import {IStrategy} from "./IStrategy.sol";
-import {IVault} from "./IVault.sol";
-import {Auth} from "./Auth.sol";
+import {IStrategy} from "../../lib/app/IStrategy.sol";
+import {IVault} from "../../lib/app/IVault.sol";
+import {Auth} from "../../lib/app/Auth.sol";
+import "../../Constants.sol";
 
 contract WithdrawCallback is Auth {
     IWeth public constant weth = IWeth(WETH);
